@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "storage_policy": "comfyui-default-folders",
+  "models": [
+    {
+      "id": "qwen-image-edit-2511-int8-existing",
+      "filename": "qwen_image_edit_2511_int8_convrot.safetensors",
+      "default_relative_path": "models/diffusion_models/qwen_image_edit_2511_int8_convrot.safetensors",
+      "source": "existing-local-model",
+      "license": "verify-quantization-source",
+      "uses": ["image-edit", "material-replacement", "style-variation", "relighting"]
+    },
+    {
+      "id": "qwen-image-edit-2511-bf16",
+      "filename": "qwen_image_edit_2511_bf16.safetensors",
+      "default_relative_path": "models/diffusion_models/qwen_image_edit_2511_bf16.safetensors",
+      "source": "https://huggingface.co/Comfy-Org/Qwen-Image-Edit_ComfyUI",
+      "license": "Apache-2.0",
+      "uses": ["image-edit", "material-replacement"]
+    },
+    {
+      "id": "qwen-2.5-vl-7b-fp8",
+      "filename": "qwen_2.5_vl_7b_fp8_scaled.safetensors",
+      "default_relative_path": "models/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors",
+      "source": "https://huggingface.co/Comfy-Org",
+      "license": "verify-repository-license",
+      "uses": ["qwen-image-edit-2511"]
+    },
+    {
+      "id": "qwen-image-vae",
+      "filename": "qwen_image_vae.safetensors",
+      "default_relative_path": "models/vae/qwen_image_vae.safetensors",
+      "source": "https://huggingface.co/Comfy-Org/Qwen-Image_ComfyUI",
+      "license": "Apache-2.0",
+      "uses": ["qwen-image", "qwen-image-edit"]
+    },
+    {
+      "id": "qwen-image-edit-2511-lightning",
+      "filename": "Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors",
+      "default_relative_path": "models/loras/Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors",
+      "source": "https://huggingface.co/lightx2v/Qwen-Image-Edit-2511-Lightning",
+      "license": "Apache-2.0",
+      "uses": ["qwen-image-edit-2511-fast"]
+    },
+    {
+      "id": "flux2-klein-base-4b-fp8",
+      "filename": "flux-2-klein-base-4b-fp8.safetensors",
+      "default_relative_path": "models/diffusion_models/flux-2-klein-base-4b-fp8.safetensors",
+      "source": "https://huggingface.co/black-forest-labs/FLUX.2-klein-base-4b-fp8",
+      "license": "Apache-2.0",
+      "uses": ["image-edit", "reference-edit"]
+    },
+    {
+      "id": "flux2-klein-9b-kv-fp8",
+      "filename": "flux-2-klein-9b-kv-fp8.safetensors",
+      "default_relative_path": "models/diffusion_models/flux-2-klein-9b-kv-fp8.safetensors",
+      "source": "https://huggingface.co/black-forest-labs/FLUX.2-klein-9b-kv-fp8",
+      "license": "FLUX-Non-Commercial",
+      "uses": ["experimental-multi-reference-edit"]
+    },
+    {
+      "id": "flux1-fill-dev",
+      "filename": "flux1-fill-dev.safetensors",
+      "default_relative_path": "models/diffusion_models/flux1-fill-dev.safetensors",
+      "source": "https://huggingface.co/black-forest-labs/FLUX.1-Fill-dev",
+      "license": "FLUX.1-dev-license",
+      "uses": ["inpaint", "outpaint"]
+    },
+    {
+      "id": "sam3.1-multiplex-fp16",
+      "filename": "sam3.1_multiplex_fp16.safetensors",
+      "default_relative_path": "models/checkpoints/sam3.1_multiplex_fp16.safetensors",
+      "source": "https://docs.comfy.org/tutorials/utility/video-segment-sam3",
+      "license": "SAM-License",
+      "uses": ["masking"]
+    }
+  ]
+}
+

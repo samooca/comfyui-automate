@@ -1,0 +1,4 @@
+interface:
+  display_name: "Prompt Optimizer"
+  short_description: "Otimize prompts para Codex, Gemini e outros destinos"
+  default_prompt: "Use $prompt-optimizer para analisar e otimizar este prompt. Destino: [Codex | Google AI Studio | Gemini API | ChatGPT | genérico]. Se o destino for Codex, indique: [novo projeto | nova tarefa em projeto existente]."

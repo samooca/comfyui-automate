@@ -1,0 +1,6 @@
+{
+  "base_url": "http://127.0.0.1:8188",
+  "model_storage": "ComfyUI default model directories",
+  "custom_nodes_required": [],
+  "notes": "This project references the active ComfyUI installation and does not relocate model files."
+}

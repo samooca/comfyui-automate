@@ -1,0 +1,5 @@
+{
+  "shared_manifest": "../../../shared/manifests/models.json",
+  "resolution": "Resolve default_relative_path against the active ComfyUI installation root. Do not copy or move model weights."
+}
+

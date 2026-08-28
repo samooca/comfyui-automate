@@ -1,0 +1,20 @@
+{
+  "base_url": "http://127.0.0.1:8000",
+  "runtime": {
+    "comfyui_reported_version": "0.33.0",
+    "desktop_displayed_version": "0.34.0",
+    "python": "3.12.11",
+    "pytorch": "2.8.0+cu129",
+    "install_root": "C:\\Users\\samoo\\ComfyUI-Installs\\ComfyUI",
+    "base_directory": "C:\\Users\\samoo\\Documentos\\ComfyUI_main",
+    "input_directory": "C:\\Users\\samoo\\Documentos\\ComfyUI_main\\input",
+    "output_directory": "C:\\Users\\samoo\\Documentos\\ComfyUI_main\\output"
+  },
+  "model_storage": [
+    "C:\\Users\\samoo\\ComfyUI-Shared\\models",
+    "C:\\Users\\samoo\\Documentos\\ComfyUI_main\\models",
+    "C:\\Users\\samoo\\ComfyUI-Installs\\ComfyUI\\ComfyUI\\models"
+  ],
+  "custom_nodes_available": ["ComfyUI-QwenVL"],
+  "notes": "Model weights remain in the active ComfyUI default/shared directories and are never copied into this project."
+}

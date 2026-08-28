@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "project_id": "image-edit-studio",
+  "model_storage": "comfyui-default-folders",
+  "paths": {
+    "originals": "input/originals",
+    "masks": "input/masks",
+    "material_references": "references/materials",
+    "style_references": "references/styles",
+    "lighting_references": "references/lighting",
+    "working": "working",
+    "previews": "output/previews",
+    "comparisons": "output/comparisons",
+    "final": "output/final",
+    "jobs": "jobs"
+  }
+}
+

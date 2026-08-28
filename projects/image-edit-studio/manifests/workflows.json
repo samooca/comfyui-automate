@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "shared_import_manifest": "../../../shared/manifests/workflows.json",
+  "project_workflows": [
+    {
+      "id": "display-composite-core",
+      "purpose": "Deterministic perspective placement of artwork into a masked display panel",
+      "ui": "../jobs/2026-08-26-display-v4-v001/workflows/display-composite-ui.json",
+      "api": "../jobs/2026-08-26-display-v4-v001/workflows/display-composite-api.json",
+      "custom_nodes_required": [],
+      "runtime_validation": "success on ComfyUI API port 8000; prompt d2e0d92c-4ba2-417f-acfa-b1eae7fc0b0b"
+    },
+    {
+      "id": "qwen-vl-header-analysis",
+      "purpose": "Generate an explicit header-localization fallback prompt from target and artwork references",
+      "ui": "../jobs/2026-08-26-display-v4-v001/workflows/qwen-vl-header-analysis-ui.json",
+      "api": "../jobs/2026-08-26-display-v4-v001/workflows/qwen-vl-header-analysis-api.json",
+      "custom_nodes_required": ["ComfyUI-QwenVL"],
+      "model": "Qwen3-VL-2B-Instruct",
+      "runtime_validation": "success on ComfyUI API port 8000; prompt e0024486-3a77-4f5e-a8d5-2a0eeb72d4c2"
+    }
+  ],
+  "status": "display composite and Qwen-VL fallback validated successfully"
+}

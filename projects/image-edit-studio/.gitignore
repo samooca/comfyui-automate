@@ -1,0 +1,33 @@
+# Machine-specific configuration
+.env
+config/comfyui.local.json
+
+# Inputs, references, generated files, and runtime state
+input/originals/*
+input/masks/*
+references/materials/*
+references/styles/*
+references/lighting/*
+working/*
+output/*
+logs/*
+tmp/*
+
+# Keep directory documentation and markers
+!**/.gitkeep
+!**/README.md
+
+# Python and editor caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.vscode/
+.idea/
+
+# Never commit local model weights
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.gguf
+

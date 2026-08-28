@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.comfyui-lab/schemas/job.schema.json",
+  "title": "ComfyUI image-edit job",
+  "type": "object",
+  "required": ["schema_version", "job_id", "status", "operation", "workflow", "technical_validation", "visual_approval"],
+  "properties": {
+    "schema_version": {"type": "integer", "minimum": 1},
+    "job_id": {"type": "string", "minLength": 1},
+    "status": {"type": "string"},
+    "operation": {"type": "string"},
+    "workflow": {"type": "object"},
+    "models": {"type": "array", "items": {"type": "string"}},
+    "inputs": {"type": "array", "items": {"type": "string"}},
+    "masks": {"type": "array", "items": {"type": "string"}},
+    "references": {"type": "array", "items": {"type": "string"}},
+    "outputs": {"type": "array", "items": {"type": "string"}},
+    "technical_validation": {"type": "string"},
+    "visual_approval": {"type": "string"}
+  },
+  "additionalProperties": true
+}
+

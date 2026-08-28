@@ -1,0 +1,109 @@
+{
+  "name": "upscale-ultrasharp-v2",
+  "started": 1787741958.2540288,
+  "status": "success",
+  "prompt_id": "a6380784-3c34-4ee7-8c9b-8e85f60f224b",
+  "history": {
+    "prompt": [
+      6,
+      "a6380784-3c34-4ee7-8c9b-8e85f60f224b",
+      {
+        "1": {
+          "class_type": "LoadImage",
+          "inputs": {
+            "image": "image-edit-studio/full-suite/display-base.png"
+          }
+        },
+        "2": {
+          "class_type": "UpscaleModelLoader",
+          "inputs": {
+            "model_name": "4x-UltraSharpV2.safetensors"
+          }
+        },
+        "3": {
+          "class_type": "ImageUpscaleWithModel",
+          "inputs": {
+            "upscale_model": [
+              "2",
+              0
+            ],
+            "image": [
+              "1",
+              0
+            ]
+          }
+        },
+        "4": {
+          "class_type": "SaveImage",
+          "inputs": {
+            "images": [
+              "3",
+              0
+            ],
+            "filename_prefix": "image-edit-studio/full-suite/upscale"
+          }
+        }
+      },
+      {
+        "client_id": "0df9f799-1405-4349-9f25-b3361bb46223",
+        "create_time": 1787741958267
+      },
+      [
+        "4"
+      ]
+    ],
+    "outputs": {
+      "4": {
+        "images": [
+          {
+            "filename": "upscale_00002_.png",
+            "subfolder": "image-edit-studio\\full-suite",
+            "type": "output"
+          }
+        ]
+      }
+    },
+    "status": {
+      "status_str": "success",
+      "completed": true,
+      "messages": [
+        [
+          "execution_start",
+          {
+            "prompt_id": "a6380784-3c34-4ee7-8c9b-8e85f60f224b",
+            "timestamp": 1787741958267
+          }
+        ],
+        [
+          "execution_cached",
+          {
+            "nodes": [
+              "1"
+            ],
+            "prompt_id": "a6380784-3c34-4ee7-8c9b-8e85f60f224b",
+            "timestamp": 1787741958267
+          }
+        ],
+        [
+          "execution_success",
+          {
+            "prompt_id": "a6380784-3c34-4ee7-8c9b-8e85f60f224b",
+            "timestamp": 1787741974757
+          }
+        ]
+      ]
+    },
+    "meta": {
+      "4": {
+        "node_id": "4",
+        "display_node": "4",
+        "parent_node": null,
+        "real_node_id": "4"
+      }
+    }
+  },
+  "outputs": [
+    "C:\\IA-LAB\\comfyui-lab\\projects\\image-edit-studio\\jobs\\2026-08-26-display-v4-v001\\runs\\full-model-suite-2026-08-26\\upscale-ultrasharp-v2\\upscale_00002_.png"
+  ],
+  "finished": 1787741976.3723788
+}

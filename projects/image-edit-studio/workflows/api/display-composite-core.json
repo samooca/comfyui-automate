@@ -1,0 +1,6 @@
+{
+  "description": "Canonical pointer to the deterministic core-node API workflow.",
+  "job_workflow": "../../jobs/2026-08-26-display-v4-v001/workflows/display-composite-api.json",
+  "required_core_nodes": ["LoadImage", "LoadImageMask", "ImageCompositeMasked", "PreviewImage", "SaveImage"],
+  "custom_nodes_required": []
+}

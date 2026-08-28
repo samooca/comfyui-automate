@@ -1,0 +1,44 @@
+# Segredos e configuração local
+.env
+.env.*
+!.env.example
+.envrc
+.npmrc
+.pypirc
+.netrc
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.kdbx
+*.ovpn
+*.secret
+*.local
+credentials*.json
+service-account*.json
+service_account*.json
+client_secret*.json
+auth-token*.json
+.ssh/
+
+# Dependências, caches e artefatos
+node_modules/
+__pycache__/
+.pytest_cache/
+.coverage
+coverage/
+dist/
+build/
+.tmp/
+tmp/
+*.log
+
+# Relatorios operacionais locais; podem conter metadados de caminhos e Git
+reports/version-control/runs/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+Desktop.ini

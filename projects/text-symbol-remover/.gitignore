@@ -1,0 +1,12 @@
+output/final/*
+output/review/*
+working/*
+logs/*
+manifests/jobs/*
+!output/final/.gitkeep
+!output/review/.gitkeep
+!working/.gitkeep
+!logs/.gitkeep
+!manifests/jobs/.gitkeep
+__pycache__/
+*.pyc

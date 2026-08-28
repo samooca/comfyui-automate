@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "shared_manifest": "../../../shared/manifests/custom-nodes.json",
+  "approved_custom_nodes": [],
+  "status": "no installation authorized"
+}
+

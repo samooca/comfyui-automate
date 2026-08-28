@@ -1,0 +1,177 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.prompt-assistant/schemas/prompt-optimization.schema.json",
+  "title": "Prompt Optimization Artifact",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["request", "result", "evaluation", "metadata"],
+  "properties": {
+    "request": { "$ref": "#/$defs/request" },
+    "result": { "$ref": "#/$defs/result" },
+    "evaluation": { "$ref": "#/$defs/evaluation" },
+    "metadata": { "$ref": "#/$defs/metadata" }
+  },
+  "$defs": {
+    "stringOrNull": {
+      "type": ["string", "null"]
+    },
+    "stringList": {
+      "type": "array",
+      "items": { "type": "string" },
+      "uniqueItems": true
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tool", "model_id"],
+      "properties": {
+        "tool": {
+          "type": "string",
+          "enum": ["google-ai-studio", "gemini-api", "codex", "chatgpt", "generic", "unknown"]
+        },
+        "model_id": { "$ref": "#/$defs/stringOrNull" },
+        "model_channel": {
+          "type": ["string", "null"],
+          "enum": ["stable", "preview", "latest", "experimental", "unknown", null]
+        }
+      }
+    },
+    "request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["original_prompt", "goal", "target", "detail_level"],
+      "properties": {
+        "original_prompt": { "type": "string", "minLength": 1 },
+        "goal": { "$ref": "#/$defs/stringOrNull" },
+        "context": { "$ref": "#/$defs/stringOrNull" },
+        "target": { "$ref": "#/$defs/target" },
+        "inputs": { "$ref": "#/$defs/stringList" },
+        "constraints": { "$ref": "#/$defs/stringList" },
+        "output_format": { "$ref": "#/$defs/stringOrNull" },
+        "quality_criteria": { "$ref": "#/$defs/stringList" },
+        "done_when": { "$ref": "#/$defs/stringList" },
+        "detail_level": {
+          "type": "string",
+          "enum": ["short", "standard", "complete"]
+        },
+        "examples": { "$ref": "#/$defs/stringList" },
+        "uncertainties": { "$ref": "#/$defs/stringList" }
+      }
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["severity", "category", "evidence", "impact", "treatment"],
+      "properties": {
+        "severity": {
+          "type": "string",
+          "enum": ["blocker", "relevant", "minor"]
+        },
+        "category": {
+          "type": "string",
+          "enum": ["gap", "ambiguity", "contradiction", "redundancy", "scope", "target", "format", "security", "verification"]
+        },
+        "evidence": { "type": "string" },
+        "impact": { "type": "string" },
+        "treatment": { "type": "string" }
+      }
+    },
+    "change": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["problem", "change", "reason"],
+      "properties": {
+        "problem": { "type": "string" },
+        "change": { "type": "string" },
+        "reason": { "type": "string" },
+        "optional": { "type": "boolean", "default": false }
+      }
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["preserved_intent", "diagnosis", "optimized_prompt", "assumptions", "missing_information", "changes"],
+      "properties": {
+        "preserved_intent": { "type": "string", "minLength": 1 },
+        "diagnosis": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/finding" }
+        },
+        "optimized_prompt": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["short", "complete"],
+          "properties": {
+            "short": { "type": "string", "minLength": 1 },
+            "complete": { "type": "string", "minLength": 1 },
+            "target_specific": { "$ref": "#/$defs/stringOrNull" },
+            "system_instruction": { "$ref": "#/$defs/stringOrNull" },
+            "user_prompt": { "$ref": "#/$defs/stringOrNull" },
+            "run_settings_notes": { "$ref": "#/$defs/stringList" },
+            "structured_output_schema": {
+              "type": ["object", "null"]
+            }
+          }
+        },
+        "assumptions": { "$ref": "#/$defs/stringList" },
+        "missing_information": { "$ref": "#/$defs/stringList" },
+        "changes": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/change" }
+        }
+      }
+    },
+    "dimensionScore": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dimension", "score", "max_score", "evidence"],
+      "properties": {
+        "dimension": { "type": "string" },
+        "score": { "type": "number", "minimum": 0 },
+        "max_score": { "type": "number", "exclusiveMinimum": 0 },
+        "evidence": { "type": "string" }
+      }
+    },
+    "evaluation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["critical_gates_passed", "scores", "total_score", "behavioral_test_status"],
+      "properties": {
+        "critical_gates_passed": { "type": "boolean" },
+        "gate_failures": { "$ref": "#/$defs/stringList" },
+        "scores": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/dimensionScore" }
+        },
+        "total_score": { "type": "number", "minimum": 0, "maximum": 100 },
+        "pairwise_verdict": {
+          "type": ["string", "null"],
+          "enum": ["original", "optimized", "tie", "not_run", null]
+        },
+        "behavioral_test_status": {
+          "type": "string",
+          "enum": ["not_run", "partial", "passed", "failed"]
+        },
+        "human_review_status": {
+          "type": "string",
+          "enum": ["not_run", "sampled", "completed"]
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["artifact_version", "created_at", "adapter_version", "test_case_id"],
+      "properties": {
+        "artifact_version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "created_at": { "type": "string", "format": "date-time" },
+        "adapter_version": { "type": "string" },
+        "test_case_id": { "$ref": "#/$defs/stringOrNull" },
+        "source_hash": { "$ref": "#/$defs/stringOrNull" }
+      }
+    }
+  }
+}

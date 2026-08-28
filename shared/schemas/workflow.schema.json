@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.comfyui-lab/schemas/workflow.schema.json",
+  "title": "Imported ComfyUI workflow entry",
+  "type": "object",
+  "required": ["file", "kind", "recommended_for", "status"],
+  "properties": {
+    "file": {"type": "string", "minLength": 1},
+    "kind": {"type": "string"},
+    "recommended_for": {"type": "array", "items": {"type": "string"}},
+    "status": {"type": "string"}
+  },
+  "additionalProperties": true
+}
+

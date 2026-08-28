@@ -1,0 +1,24 @@
+{
+  "server_url": "http://127.0.0.1:8000",
+  "workflow_template": "workflows/api/qwen-image-edit-2511-text-symbol-removal.api.json",
+  "request_timeout_seconds": 120,
+  "job_timeout_seconds": 1800,
+  "poll_seconds": 2,
+  "seed_base": 284731,
+  "prompt": "Remove every visible text element, word, letter, number, caption, logo, brand mark, emblem, seal, watermark, icon, badge, label, QR code, barcode, signature, and graphic symbol from this image, including very small appliance displays, device screens, control-panel digits, packaging, and background signs. Reconstruct the areas behind them naturally using the surrounding background, texture, lighting, shadows, perspective, and material. Preserve all people, objects, architecture, composition, camera angle, colors, and image dimensions. Do not add any new text, logo, symbol, sign, watermark, or decorative mark. The final image must look like the original scene was photographed without any typography or branding.",
+  "negative_prompt": "text, typography, letters, words, numbers, logo, brand, trademark, watermark, signature, caption, label, badge, emblem, seal, icon, QR code, barcode, sign, poster text, screen text, packaging text, gibberish, pseudo-text, artifacts, distorted objects, changed composition",
+  "node_map": {
+    "input_image": "41",
+    "positive_prompt": "170:151",
+    "negative_prompt": "170:149",
+    "sampler": "170:169",
+    "resize": "tsr:resize",
+    "output": "195"
+  },
+  "expected_models": {
+    "unet": "qwen_image_edit_2511_int8_convrot.safetensors",
+    "clip": "qwen_2.5_vl_7b_fp8_scaled.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "lora": "Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors"
+  }
+}

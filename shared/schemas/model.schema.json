@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.comfyui-lab/schemas/model.schema.json",
+  "title": "ComfyUI model reference",
+  "type": "object",
+  "required": ["id", "filename", "default_relative_path", "source", "license", "uses"],
+  "properties": {
+    "id": {"type": "string", "minLength": 1},
+    "filename": {"type": "string", "minLength": 1},
+    "default_relative_path": {"type": "string", "pattern": "^models/"},
+    "source": {"type": "string"},
+    "license": {"type": "string"},
+    "uses": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": true
+}
+

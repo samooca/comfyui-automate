@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "job_id": "2026-08-26-display-v4-v001",
+  "status": "ready_for_first_execution",
+  "task": "Insert artwork-v4 into the upper display panel while preserving the stand and artwork content.",
+  "comfyui": {
+    "base_url": "http://127.0.0.1:8188",
+    "workflow_ui": "workflows/display-composite-ui.json",
+    "workflow_api": "workflows/display-composite-api.json",
+    "output_prefix": "image-edit-studio/2026-08-26-display-v4-v001/display-composite"
+  },
+  "inputs": {
+    "base": "input/display-base.png",
+    "artwork": "references/artwork-v4.png",
+    "mask": "masks/display-panel-mask.png",
+    "placement_guide": "references/placement-guide.png",
+    "warped_artwork": "working/display-artwork-warped.png"
+  },
+  "placement": {
+    "canvas_width": 1024,
+    "canvas_height": 1024,
+    "quad": {
+      "top_left": [235, 114],
+      "top_right": [576, 78],
+      "bottom_left": [316, 407],
+      "bottom_right": [635, 320]
+    },
+    "mask_rule": "white selects the display panel; black protects the rest"
+  },
+  "variants": {
+    "active": "exact",
+    "available": ["exact"],
+    "note": "The first run uses deterministic exact composition. Lighting/style variants are intentionally excluded until the geometry is approved."
+  },
+  "source_sha256": {
+    "artwork-v4.png": "B111A790C967587781DD166A8F81B45BB9605F510892D6DF19D0945400DBD0CE",
+    "display-base.png": "192D41ADCDC603C3D84A53B3C8DC087C77183AF2885E6C687950B3F11C59BDEC",
+    "display-panel-mask.png": "3CFB5EEF2BDAD5D9C49A0EE84EF8E1A713405E72F8C6AF09709C20E32D5F3EDD",
+    "placement-guide.png": "ABB53F6B72C20944C03D08D457F1F61E094E7A9077EA31DA67000F160BF4B678"
+  }
+}

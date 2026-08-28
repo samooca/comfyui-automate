@@ -1,0 +1,139 @@
+{
+  "job_id": "2026-08-26-display-v4-v001",
+  "prompt_id": "e9c81d94-7039-4937-84f4-16d6c1925716",
+  "client_id": "f04c97f2-b792-451c-b94b-9ab9177bfeba",
+  "base_url": "http://127.0.0.1:8000",
+  "uploaded_visual_brief": "image-edit-studio/2026-08-26-display-v4-v001/qwen-visual-brief.png",
+  "history": {
+    "prompt": [
+      2,
+      "e9c81d94-7039-4937-84f4-16d6c1925716",
+      {
+        "1": {
+          "inputs": {
+            "image": "image-edit-studio/2026-08-26-display-v4-v001/qwen-visual-brief.png"
+          },
+          "class_type": "LoadImage",
+          "_meta": {
+            "title": "01 - Target and Artwork Visual Brief"
+          }
+        },
+        "2": {
+          "inputs": {
+            "model_name": "Qwen3-VL-2B-Instruct",
+            "quantization": "4-bit (VRAM-friendly)",
+            "attention_mode": "auto",
+            "preset_prompt": "🖼️ Detailed Analysis",
+            "custom_prompt": "You are preparing an exact image-edit instruction for another vision image-edit model. The input is a two-panel visual brief. LEFT: the target retail display; a solid red quadrilateral marks only the upper header/front sign panel where editing is allowed. RIGHT: the complete reference artwork that must be inserted. Produce a highly directive instruction in English. State explicitly: replace only the red-marked upper header panel; perspective-warp the complete right-side artwork to the four corners of that panel; preserve every original character, logo, QR code, icon and relative layout from the reference; do not crop, rewrite, translate, hallucinate or redesign any content; remove the red guide from the result; preserve the black frame, shelves, product structure, camera angle, background, shadows and all pixels outside the header; match the existing panel perspective and physical lighting without changing the artwork colors. Return valid JSON with exactly these keys: target_region, placement_instruction, preservation_constraints, lighting_instruction, negative_prompt, mask_fallback_instruction. The mask fallback must identify the header by geometry: the large dark rectangular panel above the top shelf, bounded by the two black vertical side rails. Do not output markdown.",
+            "max_tokens": 900,
+            "keep_model_loaded": false,
+            "seed": 260826,
+            "image": [
+              "1",
+              0
+            ]
+          },
+          "class_type": "AILab_QwenVL",
+          "_meta": {
+            "title": "02 - QwenVL Header Edit Instruction"
+          }
+        },
+        "3": {
+          "inputs": {
+            "text": [
+              "2",
+              0
+            ],
+            "filename_prefix": "image-edit-studio/2026-08-26-display-v4-v001/qwen-header-analysis",
+            "format": "txt"
+          },
+          "class_type": "SaveText",
+          "_meta": {
+            "title": "03 - Save Qwen Instruction"
+          }
+        },
+        "4": {
+          "inputs": {
+            "source": [
+              "2",
+              0
+            ]
+          },
+          "class_type": "PreviewAny",
+          "_meta": {
+            "title": "04 - Preview Qwen Instruction"
+          }
+        }
+      },
+      {
+        "client_id": "f04c97f2-b792-451c-b94b-9ab9177bfeba",
+        "create_time": 1787733021253
+      },
+      [
+        "4",
+        "3"
+      ]
+    ],
+    "outputs": {
+      "4": {
+        "text": [
+          "{\n  \"target_region\": {\n    \"x\": 0,\n    \"y\": 0,\n    \"width\": 459,\n    \"height\": 283\n  },\n  \"placement_instruction\": \"replace_only_the_red-marked_upper_header_panel\",\n  \"preservation_constraints\": \"preserve_every_original_character,_logo,_QR_code,_icon_and_relative_layout_from_the_reference;do_not_crop,_rewrite,_translate,_hallucinate_or_redesign_any_content;\",\n  \"lighting_instruction\": \"perspective-warp_the_complete_right-side_artwork_to_the_four_corners_of_that_panel;match_the_existing_panel_perspective_and_physical_lighting_without_changing_the_workshop_colors.\",\n  \"negative_prompt\": \"remove_the_red_guide_from_the_result;preserve_the_black_frame,_shelves,_product_structure,_camera_angle,_background,_shadows,and_all_pixels_outside_the_header;\",\n  \"mask_fallback_instruction\": \"the_large_dark_rectangular_panel_above_the_top_shelf,bounded_by_the_two_black_vertical_side_rails\"\n}"
+        ]
+      },
+      "3": {
+        "text": [
+          "{\n  \"target_region\": {\n    \"x\": 0,\n    \"y\": 0,\n    \"width\": 459,\n    \"height\": 283\n  },\n  \"placement_instruction\": \"replace_only_the_red-marked_upper_header_panel\",\n  \"preservation_constraints\": \"preserve_every_original_character,_logo,_QR_code,_icon_and_relative_layout_from_the_reference;do_not_crop,_rewrite,_translate,_hallucinate_or_redesign_any_content;\",\n  \"lighting_instruction\": \"perspective-warp_the_complete_right-side_artwork_to_the_four_corners_of_that_panel;match_the_existing_panel_perspective_and_physical_lighting_without_changing_the_workshop_colors.\",\n  \"negative_prompt\": \"remove_the_red_guide_from_the_result;preserve_the_black_frame,_shelves,_product_structure,_camera_angle,_background,_shadows,and_all_pixels_outside_the_header;\",\n  \"mask_fallback_instruction\": \"the_large_dark_rectangular_panel_above_the_top_shelf,bounded_by_the_two_black_vertical_side_rails\"\n}"
+        ],
+        "files": [
+          {
+            "filename": "qwen-header-analysis_00001.txt",
+            "subfolder": "image-edit-studio\\2026-08-26-display-v4-v001",
+            "type": "output"
+          }
+        ]
+      }
+    },
+    "status": {
+      "status_str": "success",
+      "completed": true,
+      "messages": [
+        [
+          "execution_start",
+          {
+            "prompt_id": "e9c81d94-7039-4937-84f4-16d6c1925716",
+            "timestamp": 1787733021253
+          }
+        ],
+        [
+          "execution_cached",
+          {
+            "nodes": [],
+            "prompt_id": "e9c81d94-7039-4937-84f4-16d6c1925716",
+            "timestamp": 1787733021253
+          }
+        ],
+        [
+          "execution_success",
+          {
+            "prompt_id": "e9c81d94-7039-4937-84f4-16d6c1925716",
+            "timestamp": 1787733042043
+          }
+        ]
+      ]
+    },
+    "meta": {
+      "4": {
+        "node_id": "4",
+        "display_node": "4",
+        "parent_node": null,
+        "real_node_id": "4"
+      },
+      "3": {
+        "node_id": "3",
+        "display_node": "3",
+        "parent_node": null,
+        "real_node_id": "3"
+      }
+    }
+  }
+}

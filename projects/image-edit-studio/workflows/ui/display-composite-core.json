@@ -1,0 +1,6 @@
+{
+  "description": "Canonical pointer to the editable ComfyUI UI workflow for the first display composition job.",
+  "job_workflow": "../../jobs/2026-08-26-display-v4-v001/workflows/display-composite-ui.json",
+  "manual_editing": true,
+  "png_metadata_embedding": true
+}

@@ -1,0 +1,209 @@
+{
+  "name": "flux-kontext",
+  "started": 1787741929.994739,
+  "status": "success",
+  "prompt_id": "9f67767e-53a2-436b-b1cc-34d5ad0c93f7",
+  "history": {
+    "prompt": [
+      3,
+      "9f67767e-53a2-436b-b1cc-34d5ad0c93f7",
+      {
+        "1": {
+          "class_type": "LoadImage",
+          "inputs": {
+            "image": "image-edit-studio/full-suite/display-base.png"
+          }
+        },
+        "2": {
+          "class_type": "LoadImage",
+          "inputs": {
+            "image": "image-edit-studio/full-suite/display-panel-mask.png"
+          }
+        },
+        "3": {
+          "class_type": "UNETLoader",
+          "inputs": {
+            "unet_name": "flux1-dev-kontext_fp8_scaled.safetensors",
+            "weight_dtype": "default"
+          }
+        },
+        "4": {
+          "class_type": "DualCLIPLoader",
+          "inputs": {
+            "clip_name1": "clip_l.safetensors",
+            "clip_name2": "t5xxl_fp8_e4m3fn_scaled.safetensors",
+            "type": "flux"
+          }
+        },
+        "5": {
+          "class_type": "VAELoader",
+          "inputs": {
+            "vae_name": "ae.safetensors"
+          }
+        },
+        "6": {
+          "class_type": "CLIPTextEncode",
+          "inputs": {
+            "clip": [
+              "4",
+              0
+            ],
+            "text": "Replace only the large header panel of the retail display with the supplied artwork. Keep the stand, shelves, framing, camera angle, materials, lighting, and all surrounding pixels unchanged. Fit the artwork naturally to the panel perspective. Do not create new text, logos, signs, or watermarks."
+          }
+        },
+        "7": {
+          "class_type": "CLIPTextEncode",
+          "inputs": {
+            "clip": [
+              "4",
+              0
+            ],
+            "text": ""
+          }
+        },
+        "8": {
+          "class_type": "InpaintModelConditioning",
+          "inputs": {
+            "positive": [
+              "6",
+              0
+            ],
+            "negative": [
+              "7",
+              0
+            ],
+            "vae": [
+              "5",
+              0
+            ],
+            "pixels": [
+              "1",
+              0
+            ],
+            "mask": [
+              "2",
+              1
+            ],
+            "noise_mask": true
+          }
+        },
+        "9": {
+          "class_type": "KSampler",
+          "inputs": {
+            "model": [
+              "3",
+              0
+            ],
+            "positive": [
+              "8",
+              0
+            ],
+            "negative": [
+              "8",
+              1
+            ],
+            "latent_image": [
+              "8",
+              2
+            ],
+            "seed": 424242,
+            "steps": 20,
+            "cfg": 1.0,
+            "sampler_name": "euler",
+            "scheduler": "simple",
+            "denoise": 1.0
+          }
+        },
+        "10": {
+          "class_type": "VAEDecode",
+          "inputs": {
+            "samples": [
+              "9",
+              0
+            ],
+            "vae": [
+              "5",
+              0
+            ]
+          }
+        },
+        "11": {
+          "class_type": "SaveImage",
+          "inputs": {
+            "images": [
+              "10",
+              0
+            ],
+            "filename_prefix": "image-edit-studio/full-suite/flux"
+          }
+        }
+      },
+      {
+        "client_id": "0cce9bc6-6ada-4175-96c3-1ef05eeb04fd",
+        "create_time": 1787741930020
+      },
+      [
+        "11"
+      ]
+    ],
+    "outputs": {
+      "11": {
+        "images": [
+          {
+            "filename": "flux_00002_.png",
+            "subfolder": "image-edit-studio\\full-suite",
+            "type": "output"
+          }
+        ]
+      }
+    },
+    "status": {
+      "status_str": "success",
+      "completed": true,
+      "messages": [
+        [
+          "execution_start",
+          {
+            "prompt_id": "9f67767e-53a2-436b-b1cc-34d5ad0c93f7",
+            "timestamp": 1787741930020
+          }
+        ],
+        [
+          "execution_cached",
+          {
+            "nodes": [
+              "1",
+              "2",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8"
+            ],
+            "prompt_id": "9f67767e-53a2-436b-b1cc-34d5ad0c93f7",
+            "timestamp": 1787741930025
+          }
+        ],
+        [
+          "execution_success",
+          {
+            "prompt_id": "9f67767e-53a2-436b-b1cc-34d5ad0c93f7",
+            "timestamp": 1787741943076
+          }
+        ]
+      ]
+    },
+    "meta": {
+      "11": {
+        "node_id": "11",
+        "display_node": "11",
+        "parent_node": null,
+        "real_node_id": "11"
+      }
+    }
+  },
+  "outputs": [
+    "C:\\IA-LAB\\comfyui-lab\\projects\\image-edit-studio\\jobs\\2026-08-26-display-v4-v001\\runs\\full-model-suite-2026-08-26\\flux-kontext\\flux_00002_.png"
+  ],
+  "finished": 1787741944.1111066
+}

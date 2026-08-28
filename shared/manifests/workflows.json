@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "import_root": "shared/workflows/imported/insta-agentes-codex-final/api",
+  "workflows": [
+    {"file": "image_qwen_image_edit_2511_int8.json", "kind": "image-edit", "recommended_for": ["material-replacement", "style-variation", "relighting"], "status": "reusable-source"},
+    {"file": "flux2-klein-4b.json", "kind": "image-edit", "recommended_for": ["reference-edit"], "status": "reusable-source"},
+    {"file": "image_flux2_klein_image_edit_4b_base.json", "kind": "image-edit", "recommended_for": ["reference-edit"], "status": "reusable-source"},
+    {"file": "flux2-klein-9b-kv-edit-fp8.json", "kind": "image-edit", "recommended_for": ["non-commercial-experiment"], "status": "license-gated"},
+    {"file": "flux2-klein-4b-base-t2i.json", "kind": "text-to-image", "recommended_for": ["supporting-generation"], "status": "reusable-source"},
+    {"file": "image_flux2_klein_text_to_image.json", "kind": "text-to-image", "recommended_for": ["supporting-generation"], "status": "reusable-source"},
+    {"file": "qwen-image-2512.json", "kind": "text-to-image", "recommended_for": ["experiment"], "status": "experimental"},
+    {"file": "z-image-base-bf16.json", "kind": "text-to-image", "recommended_for": ["experiment"], "status": "experimental"},
+    {"file": "z-image-base-int8.json", "kind": "text-to-image", "recommended_for": ["experiment"], "status": "experimental"},
+    {"file": "z-image-turbo.json", "kind": "text-to-image", "recommended_for": ["experiment"], "status": "experimental"}
+  ]
+}
+

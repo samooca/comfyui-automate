@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "required_for_initial_workflows": [
+    "qwen-image-edit-2511-int8-existing",
+    "qwen-2.5-vl-7b-fp8",
+    "qwen-image-vae",
+    "qwen-image-edit-2511-lightning",
+    "flux2-klein-base-4b-fp8"
+  ],
+  "planned_for_additional_workflows": [
+    "flux1-fill-dev",
+    "sam3.1-multiplex-fp16"
+  ]
+}
+

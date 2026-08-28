@@ -1,0 +1,8 @@
+{
+  "target_region": "(235,114),(576,78),(316,407),(635,320)",
+  "placement_instruction": "Replace the entire left-hand panel of the design using the provided target region coordinates on the full-scale version. Replicate all elements including text, logos, icons, and graphical features at their respective positions.",
+  "preservation_constraints": "Preserve the original branding components such as 'NEO ULTRA', the Iven Stone logo, the website URL, social media handle, descriptive taglines, color palette, typography style, shadowing effects, ambient light gradient, and all non-visual details present in the source material. Ensure no alteration occurs beyond the specified replacement area.",
+  "lighting_instruction": "Maintain consistent lighting conditions across both panels—specifically preserving the soft warm tones and directional highlights seen in the reference illustration—and ensure the new rendering's illumination matches the current environmental cues observed within the scene’s depth and volume.",
+  "negative_prompt": "Do not alter or distort any textual information, structural integrity, or graphic composition except strictly confined to replacing the designated quad via precise coordinate alignment. Avoid introducing extraneous shapes, textures, modifications to font styles, incorrect transparency levels, unnatural reflections, or changes in spatial relationships between objects.",
+  "mask_fallback_instruction": "The primary masking layer should encompass the uppermost part of the display unit—the rectangle defined vertically along the edges of the main object—from which you will apply transformations based upon its actual shape boundaries."
+}

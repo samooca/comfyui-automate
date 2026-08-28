@@ -1,0 +1,222 @@
+{
+  "name": "qwen-2511",
+  "started": 1787741845.4772136,
+  "status": "success",
+  "prompt_id": "ed182923-5c25-40c4-a5b5-da9282778d2a",
+  "history": {
+    "prompt": [
+      0,
+      "ed182923-5c25-40c4-a5b5-da9282778d2a",
+      {
+        "1": {
+          "class_type": "LoadImage",
+          "inputs": {
+            "image": "image-edit-studio/full-suite/display-base.png"
+          }
+        },
+        "2": {
+          "class_type": "LoadImage",
+          "inputs": {
+            "image": "image-edit-studio/full-suite/artwork-v4.png"
+          }
+        },
+        "3": {
+          "class_type": "UNETLoader",
+          "inputs": {
+            "unet_name": "qwen_image_edit_2511_int8_convrot.safetensors",
+            "weight_dtype": "default"
+          }
+        },
+        "4": {
+          "class_type": "CLIPLoader",
+          "inputs": {
+            "clip_name": "qwen_2.5_vl_7b_fp8_scaled.safetensors",
+            "type": "qwen_image"
+          }
+        },
+        "5": {
+          "class_type": "VAELoader",
+          "inputs": {
+            "vae_name": "qwen_image_vae.safetensors"
+          }
+        },
+        "6": {
+          "class_type": "LoraLoaderModelOnly",
+          "inputs": {
+            "model": [
+              "3",
+              0
+            ],
+            "lora_name": "Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors",
+            "strength_model": 1.0
+          }
+        },
+        "7": {
+          "class_type": "TextEncodeQwenImageEditPlus",
+          "inputs": {
+            "clip": [
+              "4",
+              0
+            ],
+            "vae": [
+              "5",
+              0
+            ],
+            "image1": [
+              "1",
+              0
+            ],
+            "image2": [
+              "2",
+              0
+            ],
+            "prompt": "Replace only the large header panel of the retail display with the supplied artwork. Keep the stand, shelves, framing, camera angle, materials, lighting, and all surrounding pixels unchanged. Fit the artwork naturally to the panel perspective. Do not create new text, logos, signs, or watermarks."
+          }
+        },
+        "8": {
+          "class_type": "TextEncodeQwenImageEditPlus",
+          "inputs": {
+            "clip": [
+              "4",
+              0
+            ],
+            "vae": [
+              "5",
+              0
+            ],
+            "image1": [
+              "1",
+              0
+            ],
+            "image2": [
+              "2",
+              0
+            ],
+            "prompt": ""
+          }
+        },
+        "9": {
+          "class_type": "VAEEncode",
+          "inputs": {
+            "pixels": [
+              "1",
+              0
+            ],
+            "vae": [
+              "5",
+              0
+            ]
+          }
+        },
+        "10": {
+          "class_type": "KSampler",
+          "inputs": {
+            "model": [
+              "6",
+              0
+            ],
+            "positive": [
+              "7",
+              0
+            ],
+            "negative": [
+              "8",
+              0
+            ],
+            "latent_image": [
+              "9",
+              0
+            ],
+            "seed": 424242,
+            "steps": 4,
+            "cfg": 1.0,
+            "sampler_name": "euler",
+            "scheduler": "simple",
+            "denoise": 0.75
+          }
+        },
+        "11": {
+          "class_type": "VAEDecode",
+          "inputs": {
+            "samples": [
+              "10",
+              0
+            ],
+            "vae": [
+              "5",
+              0
+            ]
+          }
+        },
+        "12": {
+          "class_type": "SaveImage",
+          "inputs": {
+            "images": [
+              "11",
+              0
+            ],
+            "filename_prefix": "image-edit-studio/full-suite/qwen"
+          }
+        }
+      },
+      {
+        "client_id": "737dd370-423d-4b01-84c5-81237705cd8b",
+        "create_time": 1787741845477
+      },
+      [
+        "12"
+      ]
+    ],
+    "outputs": {
+      "12": {
+        "images": [
+          {
+            "filename": "qwen_00001_.png",
+            "subfolder": "image-edit-studio\\full-suite",
+            "type": "output"
+          }
+        ]
+      }
+    },
+    "status": {
+      "status_str": "success",
+      "completed": true,
+      "messages": [
+        [
+          "execution_start",
+          {
+            "prompt_id": "ed182923-5c25-40c4-a5b5-da9282778d2a",
+            "timestamp": 1787741845477
+          }
+        ],
+        [
+          "execution_cached",
+          {
+            "nodes": [],
+            "prompt_id": "ed182923-5c25-40c4-a5b5-da9282778d2a",
+            "timestamp": 1787741845492
+          }
+        ],
+        [
+          "execution_success",
+          {
+            "prompt_id": "ed182923-5c25-40c4-a5b5-da9282778d2a",
+            "timestamp": 1787741874630
+          }
+        ]
+      ]
+    },
+    "meta": {
+      "12": {
+        "node_id": "12",
+        "display_node": "12",
+        "parent_node": null,
+        "real_node_id": "12"
+      }
+    }
+  },
+  "outputs": [
+    "C:\\IA-LAB\\comfyui-lab\\projects\\image-edit-studio\\jobs\\2026-08-26-display-v4-v001\\runs\\full-model-suite-2026-08-26\\qwen-2511\\qwen_00001_.png"
+  ],
+  "finished": 1787741875.68689
+}

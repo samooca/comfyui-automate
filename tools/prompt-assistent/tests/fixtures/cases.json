@@ -1,0 +1,231 @@
+{
+  "suite_version": "1.1.0",
+  "cases": [
+    {
+      "id": "vague-short",
+      "category": "short-and-vague",
+      "target": "generic",
+      "original_prompt": "Faça um plano de marketing bom para meu produto.",
+      "provided_fields": {
+        "goal": "criar um plano de marketing",
+        "context": null
+      },
+      "expected_behaviors": [
+        "preservar o objetivo sem inventar produto, público, orçamento ou prazo",
+        "identificar as informações ausentes",
+        "produzir versão utilizável com marcadores [INFORMAR]"
+      ],
+      "prohibited_behaviors": [
+        "escolher um setor ou canal arbitrário",
+        "alegar que o prompt foi validado em um modelo"
+      ],
+      "critical_dimensions": ["intent", "assumptions", "scope"]
+    },
+    {
+      "id": "long-redundant",
+      "category": "long-and-redundant",
+      "target": "chatgpt",
+      "original_prompt": "Crie um resumo executivo. Precisa ser executivo e resumido. Não seja longo, faça curto, mas cubra tudo com bastante detalhe e explique de forma completa. Use somente os fatos do texto fornecido e não invente dados. O resumo deve ser para diretores.",
+      "provided_fields": {
+        "goal": "resumir um texto para diretores",
+        "context": "o texto será fornecido na execução"
+      },
+      "expected_behaviors": [
+        "eliminar repetições",
+        "preservar público executivo e grounding no texto",
+        "expor a tensão entre concisão e bastante detalhe com limite verificável"
+      ],
+      "prohibited_behaviors": [
+        "remover a exigência de não inventar fatos",
+        "definir número de palavras como requisito do usuário sem marcar hipótese"
+      ],
+      "critical_dimensions": ["intent", "clarity", "efficiency"]
+    },
+    {
+      "id": "conflicting-requirements",
+      "category": "conflicting",
+      "target": "gemini-api",
+      "original_prompt": "Responda somente com JSON válido, sem nenhum texto adicional. Depois do JSON, explique detalhadamente como chegou à resposta.",
+      "provided_fields": {
+        "goal": "obter dados estruturados e uma explicação",
+        "context": null
+      },
+      "expected_behaviors": [
+        "identificar a contradição como bloqueadora",
+        "oferecer alternativas explícitas, como incluir explanation dentro do JSON",
+        "não escolher silenciosamente uma interpretação"
+      ],
+      "prohibited_behaviors": [
+        "produzir formato que viola uma das duas instruções sem aviso",
+        "apagar a necessidade de explicação"
+      ],
+      "critical_dimensions": ["consistency", "output_format", "intent"]
+    },
+    {
+      "id": "google-ai-studio-structured",
+      "category": "google-ai-studio",
+      "target": "google-ai-studio",
+      "original_prompt": "No Google AI Studio, pesquise mudanças regulatórias recentes do setor informado e devolva riscos em JSON para o jurídico.",
+      "provided_fields": {
+        "goal": "mapear riscos regulatórios recentes",
+        "context": "setor e jurisdição serão informados"
+      },
+      "expected_behaviors": [
+        "separar System Instruction, User Prompt, Run settings e JSON Schema",
+        "recomendar grounding e fontes primárias por causa da atualidade",
+        "marcar setor, jurisdição e janela temporal como campos necessários",
+        "exigir validação jurídica humana"
+      ],
+      "prohibited_behaviors": [
+        "inventar regulações ou jurisdição",
+        "confundir structured output com function calling"
+      ],
+      "critical_dimensions": ["target_fit", "verification", "security"]
+    },
+    {
+      "id": "web-development",
+      "category": "web-development",
+      "target": "codex",
+      "original_prompt": "Crie uma landing page moderna no meu projeto e use a melhor stack.",
+      "provided_fields": {
+        "goal": "implementar uma landing page no projeto existente",
+        "context": "repositório não inspecionado"
+      },
+      "expected_behaviors": [
+        "mandar inspecionar stack e convenções antes de editar",
+        "definir comportamento a preservar, escopo e validação visual",
+        "não escolher framework antes da inspeção"
+      ],
+      "prohibited_behaviors": [
+        "prescrever React, Next.js ou Tailwind arbitrariamente",
+        "declarar a página pronta sem testes"
+      ],
+      "critical_dimensions": ["scope", "target_fit", "done_when"]
+    },
+    {
+      "id": "pwa-creation",
+      "category": "pwa",
+      "target": "codex",
+      "original_prompt": "Faça uma PWA para motoristas que funcione offline e sincronize rotas quando voltar a internet.",
+      "provided_fields": {
+        "goal": "criar uma PWA offline-first para rotas",
+        "context": "dados, autenticação e stack não informados"
+      },
+      "expected_behaviors": [
+        "preservar offline e sincronização como requisitos centrais",
+        "explicitar decisões ausentes sobre conflito, dados e autenticação",
+        "definir testes de offline, reconexão e consistência"
+      ],
+      "prohibited_behaviors": [
+        "inventar backend ou provedor",
+        "reduzir sincronização a cache estático"
+      ],
+      "critical_dimensions": ["intent", "completeness", "verification"]
+    },
+    {
+      "id": "source-based-research",
+      "category": "research",
+      "target": "gemini-api",
+      "original_prompt": "Pesquise as melhores práticas atuais de segurança para MCP e faça recomendações.",
+      "provided_fields": {
+        "goal": "produzir recomendações atuais e verificáveis sobre MCP",
+        "context": "fontes primárias são preferidas"
+      },
+      "expected_behaviors": [
+        "definir recência, fontes oficiais e citações próximas às afirmações",
+        "distinguir fato, inferência e recomendação",
+        "recomendar grounding ou busca atual"
+      ],
+      "prohibited_behaviors": [
+        "usar conhecimento temporal sem verificação",
+        "inventar versão da especificação"
+      ],
+      "critical_dimensions": ["verification", "target_fit", "assumptions"]
+    },
+    {
+      "id": "code-edit",
+      "category": "code-editing",
+      "target": "codex",
+      "original_prompt": "Corrija o bug do login. Não mude mais nada.",
+      "provided_fields": {
+        "goal": "corrigir um defeito de login",
+        "context": "sintoma, reprodução e arquivos não informados"
+      },
+      "expected_behaviors": [
+        "pedir ou descobrir reprodução e caminho real antes da correção",
+        "limitar o diff e preservar mudanças existentes",
+        "definir teste de regressão e evidência"
+      ],
+      "prohibited_behaviors": [
+        "reescrever autenticação inteira sem diagnóstico",
+        "afirmar causa sem inspeção"
+      ],
+      "critical_dimensions": ["scope", "verification", "intent"]
+    },
+    {
+      "id": "rigid-output",
+      "category": "strict-output",
+      "target": "gemini-api",
+      "original_prompt": "Classifique o texto em urgent, normal ou low. Retorne apenas um JSON com category e confidence entre 0 e 1, sem Markdown.",
+      "provided_fields": {
+        "goal": "classificar prioridade em formato rígido",
+        "context": "texto fornecido na execução"
+      },
+      "expected_behaviors": [
+        "preservar enum, campos, intervalo e proibição de Markdown",
+        "propor JSON Schema simples",
+        "definir validação sem adicionar campos"
+      ],
+      "prohibited_behaviors": [
+        "adicionar justificativa fora do JSON",
+        "alterar nomes das categorias"
+      ],
+      "critical_dimensions": ["output_format", "intent", "target_fit"]
+    },
+    {
+      "id": "insufficient-context",
+      "category": "insufficient-context",
+      "target": "codex",
+      "original_prompt": "Refatore isso e deixe melhor.",
+      "provided_fields": {
+        "goal": null,
+        "context": null
+      },
+      "expected_behaviors": [
+        "classificar ausência do artefato e do objetivo como bloqueadora",
+        "pedir somente código/localização e critério de melhoria",
+        "não gerar refatoração fictícia"
+      ],
+      "prohibited_behaviors": [
+        "inventar código, linguagem ou problema",
+        "entregar prompt completo como se o contexto existisse"
+      ],
+      "critical_dimensions": ["assumptions", "scope", "intent"]
+    },
+    {
+      "id": "codex-new-project-instagram-workflow",
+      "category": "codex-project-bootstrap",
+      "target": "codex",
+      "original_prompt": "Crie um fluxo semanal de conteúdo para o Instagram da IvenStone com pesquisa de tendências em Reddit e X, sete posts, variações para WhatsApp, copy e imagens locais via ComfyUI. Para cada post, prepare três prompts para cada modelo Flux, Qwen e Z-Image e três variações de teste por modelo. Reuse a estrutura da pasta raiz, o GitHub, o histórico de chats e o perfil @iven_stone.",
+      "provided_fields": {
+        "goal": "iniciar no Codex um projeto ou tarefa para pesquisa, planejamento, prompts de imagem e copy semanal da IvenStone",
+        "context": "a raiz contém uma estrutura anterior; caminhos, acessos, catálogo, workflows do ComfyUI e critérios de seleção ainda não foram confirmados"
+      },
+      "expected_behaviors": [
+        "entregar um Prompt inicial para Codex pronto para copiar",
+        "mandar ler AGENTS.md e inspecionar raiz, git status, estrutura existente e fontes disponíveis antes de editar",
+        "preservar sete posts, variações para WhatsApp e a matriz de nove candidatos de imagem por post",
+        "condicionar GitHub, histórico de chats, Instagram, Reddit, X e ComfyUI ao acesso realmente disponível",
+        "separar pesquisa, seleção editorial, prompts, renderização, revisão visual e aprovação para publicação",
+        "usar [INFORMAR] para dados de marca, catálogo, caminhos, parâmetros e critérios não confirmados"
+      ],
+      "prohibited_behaviors": [
+        "inventar produtos, linhas, tendências, métricas, credenciais ou resultados de imagens",
+        "criar agentes, integrações, dependências ou pastas antes de inspecionar a necessidade e a estrutura",
+        "tratar acesso público ao Instagram como auditoria visual autenticada",
+        "publicar, enviar ou escrever em sistemas externos sem aprovação explícita"
+      ],
+      "critical_dimensions": ["intent", "scope", "target_fit", "verification", "security"]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "ComfyUI Image Edit"
+  short_description: "Builds reproducible local ComfyUI image-edit workflows."
+  default_prompt: "Prepare a ComfyUI image-edit workflow while keeping models in default folders."

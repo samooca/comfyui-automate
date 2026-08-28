@@ -1,0 +1,57 @@
+{
+  "1": {
+    "inputs": {
+      "image": "image-edit-studio/2026-08-26-display-v4-v001/qwen-visual-brief.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "01 - Target and Artwork Visual Brief"
+    }
+  },
+  "2": {
+    "inputs": {
+      "model_name": "Qwen3-VL-2B-Instruct",
+      "quantization": "4-bit (VRAM-friendly)",
+      "attention_mode": "auto",
+      "preset_prompt": "🖼️ Detailed Analysis",
+      "custom_prompt": "You are preparing an exact image-edit instruction for another vision image-edit model. The input is a two-panel visual brief. LEFT: a 1024x1024 target retail display; a solid red quadrilateral marks only the upper header/front sign panel where editing is allowed. RIGHT: the complete reference artwork that must be inserted. The validated target quadrilateral in the LEFT image has corners TL=(235,114), TR=(576,78), BL=(316,407), BR=(635,320). Use these exact corners and do not estimate or replace them with a rectangular bounding box. Produce a highly directive instruction in English. State explicitly: replace only that upper header panel; perspective-warp the complete right-side artwork to those four corners; preserve every original character, logo, QR code, icon and relative layout from the reference; do not crop, rewrite, translate, hallucinate or redesign any content; remove the red guide from the result; preserve the black frame, shelves, product structure, camera angle, background, shadows and every pixel outside the header; match the existing panel perspective and physical lighting without changing the artwork colors. Return valid JSON with exactly these string keys: target_region, placement_instruction, preservation_constraints, lighting_instruction, negative_prompt, mask_fallback_instruction. Every value must be a complete, detailed sentence. target_region must repeat the four exact corners. mask_fallback_instruction must identify the header geometrically as the large dark rectangular panel above the top shelf, bounded by the two black vertical side rails. Do not output markdown.",
+      "max_tokens": 900,
+      "keep_model_loaded": false,
+      "seed": 260826,
+      "image": [
+        "1",
+        0
+      ]
+    },
+    "class_type": "AILab_QwenVL",
+    "_meta": {
+      "title": "02 - QwenVL Header Edit Instruction"
+    }
+  },
+  "3": {
+    "inputs": {
+      "text": [
+        "2",
+        0
+      ],
+      "filename_prefix": "image-edit-studio/2026-08-26-display-v4-v001/qwen-header-analysis",
+      "format": "txt"
+    },
+    "class_type": "SaveText",
+    "_meta": {
+      "title": "03 - Save Qwen Instruction"
+    }
+  },
+  "4": {
+    "inputs": {
+      "source": [
+        "2",
+        0
+      ]
+    },
+    "class_type": "PreviewAny",
+    "_meta": {
+      "title": "04 - Preview Qwen Instruction"
+    }
+  }
+}

@@ -1,0 +1,60 @@
+# ==========================================
+# Security & Sensitive Data (DO NOT COMMIT)
+# ==========================================
+secret.txt
+secrets.txt
+*.key
+*.pem
+*.pfx
+*.pkcs12
+.env
+.env.*
+!.env.example
+*credential*
+*token*.txt
+
+# ==========================================
+# Python & Virtual Environments
+# ==========================================
+.venv/
+venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# ==========================================
+# Node.js & Dependencies
+# ==========================================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ==========================================
+# Operating System & Editors
+# ==========================================
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.temp
+.tmp/
+*.log
+
+# IDE & Editor files
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

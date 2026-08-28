@@ -1,0 +1,8 @@
+{
+  "1": {"inputs": {"image": "display-base.png"}, "class_type": "LoadImage", "_meta": {"title": "01 - Display Base"}},
+  "2": {"inputs": {"image": "display-artwork-warped.png"}, "class_type": "LoadImage", "_meta": {"title": "02 - Warped Artwork RGBA"}},
+  "3": {"inputs": {"image": "display-panel-mask.png", "channel": "red"}, "class_type": "LoadImageMask", "_meta": {"title": "03 - Panel Mask"}},
+  "4": {"inputs": {"x": 0, "y": 0, "resize_source": false, "destination": ["1", 0], "source": ["2", 0], "mask": ["3", 0]}, "class_type": "ImageCompositeMasked", "_meta": {"title": "04 - Composite Artwork"}},
+  "5": {"inputs": {"images": ["4", 0]}, "class_type": "PreviewImage", "_meta": {"title": "05 - Preview"}},
+  "6": {"inputs": {"filename_prefix": "image-edit-studio/2026-08-26-display-v4-v001/display-composite", "images": ["4", 0]}, "class_type": "SaveImage", "_meta": {"title": "06 - Save Editable Result"}}
+}

@@ -1,0 +1,7 @@
+{
+  "server": "http://127.0.0.1:8000",
+  "installation_root_env": "COMFYUI_ROOT",
+  "use_default_model_folders": true,
+  "input_directory": "input",
+  "output_directory": "output"
+}

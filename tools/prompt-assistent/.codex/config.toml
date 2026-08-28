@@ -1,0 +1,12 @@
+# Pesquisa web gerenciada pode consultar documentação atual; comandos locais ficam sem rede.
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"
+web_search = "live"
+
+[sandbox_workspace_write]
+exclude_slash_tmp = true
+exclude_tmpdir_env_var = true
+network_access = false
+
+[features]
+skill_mcp_dependency_install = false

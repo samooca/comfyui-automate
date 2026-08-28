@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "policy": "Prefer ComfyUI core nodes. Resolve and document external node repositories before installation.",
+  "unresolved_node_types_from_imports": [
+    "ComfySwitchNode",
+    "ResolutionSelector",
+    "SaveImageAdvanced"
+  ],
+  "status": "inventory-required-before-execution"
+}
+

@@ -1,0 +1,228 @@
+{
+  "run_id": "20260828-175357",
+  "input_dir": "C:\\IA-LAB\\comfyui-lab\\projects\\text-symbol-remover\\input\\divide_ambients",
+  "output_dir": "C:\\IA-LAB\\comfyui-lab\\projects\\text-symbol-remover\\output\\final",
+  "total": 7,
+  "success": 7,
+  "errors": 0,
+  "visual_approval": "pending",
+  "results": [
+    {
+      "run_id": "20260828-175357",
+      "status": "success",
+      "started_at": "2026-08-28T17:53:57.146528-03:00",
+      "input": {
+        "path": "C:\\IA-LAB\\comfyui-lab\\projects\\text-symbol-remover\\input\\divide_ambients\\divided-ambients-reference-1.jpg",
+        "sha256": "1b3d030ebf06d92304b549a787eca53c98a654cf682dc8bb05c60395aac172dd"
+      },
+      "input_dimensions": {
+        "width": 735,
+        "height": 920
+      },
+      "workflow_template": "C:\\IA-LAB\\comfyui-lab\\projects\\text-symbol-remover\\workflows\\api\\qwen-image-edit-2511-text-symbol-removal.api.json",
+      "models": {
+        "unet": "qwen_image_edit_2511_int8_convrot.safetensors",
+        "clip": "qwen_2.5_vl_7b_fp8_scaled.safetensors",
+        "vae": "qwen_image_vae.safetensors",
+        "lora": "Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors"
+      },
+      "prompt": "Remove every visible text element, word, letter, number, caption, logo, brand mark, emblem, seal, watermark, icon, badge, label, QR code, barcode, signature, and graphic symbol from this image, including very small appliance displays, device screens, control-panel digits, packaging, and background signs. Reconstruct the areas behind them naturally using the surrounding background, texture, lighting, shadows, perspective, and material. Preserve all people, objects, architecture, composition, camera angle, colors, and image dimensions. Do not add any new text, logo, symbol, sign, watermark, or decorative mark. The final image must look like the original scene was photographed without any typography or branding.",
+      "negative_prompt": "text, typography, letters, words, numbers, logo, brand, trademark, watermark, signature, caption, label, badge, emblem, seal, icon, QR code, barcode, sign, poster text, screen text, packaging text, gibberish, pseudo-text, artifacts, distorted objects, changed composition",
+      "seed": 284731,
+      "outputs": [
+        "C:\\IA-LAB\\comfyui-lab\\projects\\text-symbol-remover\\output\\final\\divided-ambients-reference-1__cleaned__20260828-175357.png"
+      ],
+      "visual_approval": "pending",
+      "prompt_id": "50dd22ed-3fa3-415a-bd65-a667f2520683",
+      "uploaded_name": "text-symbol-remover/20260828-175357/divided-ambients-reference-1.jpg",
+      "technical_validation": "output_downloaded",
+      "finished_at": "2026-08-28T17:54:33.371227-03:00"
+    },
+    {
+      "run_id": "20260828-175357",
+      "status": "success",
+      "started_at": "2026-08-28T17:54:33.378344-03:00",
+      "input": {
+        "path": "C:\\IA-LAB\\comfyui-lab\\projects\\text-symbol-remover\\input\\divide_ambients\\divided-ambients-reference-2.jpg",
+        "sha256": "03b5355748e9fc435f152ea2ae3637e76311d552f9e1f86d97daf4f46c090400"
+      },
+      "input_dimensions": {
+        "width": 736,
+        "height": 920
+      },
+      "workflow_template": "C:\\IA-LAB\\comfyui-lab\\projects\\text-symbol-remover\\workflows\\api\\qwen-image-edit-2511-text-symbol-removal.api.json",
+      "models": {
+        "unet": "qwen_image_edit_2511_int8_convrot.safetensors",
+        "clip": "qwen_2.5_vl_7b_fp8_scaled.safetensors",
+        "vae": "qwen_image_vae.safetensors",
+        "lora": "Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors"
+      },
+      "prompt": "Remove every visible text element, word, letter, number, caption, logo, brand mark, emblem, seal, watermark, icon, badge, label, QR code, barcode, signature, and graphic symbol from this image, including very small appliance displays, device screens, control-panel digits, packaging, and background signs. Reconstruct the areas behind them naturally using the surrounding background, texture, lighting, shadows, perspective, and material. Preserve all people, objects, architecture, composition, camera angle, colors, and image dimensions. Do not add any new text, logo, symbol, sign, watermark, or decorative mark. The final image must look like the original scene was photographed without any typography or branding.",
+      "negative_prompt": "text, typography, letters, words, numbers, logo, brand, trademark, watermark, signature, caption, label, badge, emblem, seal, icon, QR code, barcode, sign, poster text, screen text, packaging text, gibberish, pseudo-text, artifacts, distorted objects, changed composition",
+      "seed": 284732,
+      "outputs": [
+        "C:\\IA-LAB\\comfyui-lab\\projects\\text-symbol-remover\\output\\final\\divided-ambients-reference-2__cleaned__20260828-175357.png"
+      ],
+      "visual_approval": "pending",
+      "prompt_id": "3ccefc16-a073-4b15-88c2-23f0cdd07206",
+      "uploaded_name": "text-symbol-remover/20260828-175357/divided-ambients-reference-2.jpg",
+      "technical_validation": "output_downloaded",
+      "finished_at": "2026-08-28T17:55:03.594465-03:00"
+    },
+    {
+      "run_id": "20260828-175357",
+      "status": "success",
+      "started_at": "2026-08-28T17:55:03.600749-03:00",
+      "input": {
+        "path": "C:\\IA-LAB\\comfyui-lab\\projects\\text-symbol-remover\\input\\divide_ambients\\divided-ambients-reference-3.jpg",
+        "sha256": "d02e46de25242ac4e009f38174229474fd7c8fca5cf757b9a6294b1b185dbb26"
+      },
+      "input_dimensions": {
+        "width": 736,
+        "height": 920
+      },
+      "workflow_template": "C:\\IA-LAB\\comfyui-lab\\projects\\text-symbol-remover\\workflows\\api\\qwen-image-edit-2511-text-symbol-removal.api.json",
+      "models": {
+        "unet": "qwen_image_edit_2511_int8_convrot.safetensors",
+        "clip": "qwen_2.5_vl_7b_fp8_scaled.safetensors",
+        "vae": "qwen_image_vae.safetensors",
+        "lora": "Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors"
+      },
+      "prompt": "Remove every visible text element, word, letter, number, caption, logo, brand mark, emblem, seal, watermark, icon, badge, label, QR code, barcode, signature, and graphic symbol from this image, including very small appliance displays, device screens, control-panel digits, packaging, and background signs. Reconstruct the areas behind them naturally using the surrounding background, texture, lighting, shadows, perspective, and material. Preserve all people, objects, architecture, composition, camera angle, colors, and image dimensions. Do not add any new text, logo, symbol, sign, watermark, or decorative mark. The final image must look like the original scene was photographed without any typography or branding.",
+      "negative_prompt": "text, typography, letters, words, numbers, logo, brand, trademark, watermark, signature, caption, label, badge, emblem, seal, icon, QR code, barcode, sign, poster text, screen text, packaging text, gibberish, pseudo-text, artifacts, distorted objects, changed composition",
+      "seed": 284733,
+      "outputs": [
+        "C:\\IA-LAB\\comfyui-lab\\projects\\text-symbol-remover\\output\\final\\divided-ambients-reference-3__cleaned__20260828-175357.png"
+      ],
+      "visual_approval": "pending",
+      "prompt_id": "93bad79c-ac8a-45c8-8743-765cbebe3faa",
+      "uploaded_name": "text-symbol-remover/20260828-175357/divided-ambients-reference-3.jpg",
+      "technical_validation": "output_downloaded",
+      "finished_at": "2026-08-28T17:55:23.682902-03:00"
+    },
+    {
+      "run_id": "20260828-175357",
+      "status": "success",
+      "started_at": "2026-08-28T17:55:23.690265-03:00",
+      "input": {
+        "path": "C:\\IA-LAB\\comfyui-lab\\projects\\text-symbol-remover\\input\\divide_ambients\\divided-ambients-reference-4.jpg",
+        "sha256": "8085e43c90c12a3d5bbbae2682ce5805447a9eac56336152a5c6b2daa1fe9847"
+      },
+      "input_dimensions": {
+        "width": 736,
+        "height": 920
+      },
+      "workflow_template": "C:\\IA-LAB\\comfyui-lab\\projects\\text-symbol-remover\\workflows\\api\\qwen-image-edit-2511-text-symbol-removal.api.json",
+      "models": {
+        "unet": "qwen_image_edit_2511_int8_convrot.safetensors",
+        "clip": "qwen_2.5_vl_7b_fp8_scaled.safetensors",
+        "vae": "qwen_image_vae.safetensors",
+        "lora": "Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors"
+      },
+      "prompt": "Remove every visible text element, word, letter, number, caption, logo, brand mark, emblem, seal, watermark, icon, badge, label, QR code, barcode, signature, and graphic symbol from this image, including very small appliance displays, device screens, control-panel digits, packaging, and background signs. Reconstruct the areas behind them naturally using the surrounding background, texture, lighting, shadows, perspective, and material. Preserve all people, objects, architecture, composition, camera angle, colors, and image dimensions. Do not add any new text, logo, symbol, sign, watermark, or decorative mark. The final image must look like the original scene was photographed without any typography or branding.",
+      "negative_prompt": "text, typography, letters, words, numbers, logo, brand, trademark, watermark, signature, caption, label, badge, emblem, seal, icon, QR code, barcode, sign, poster text, screen text, packaging text, gibberish, pseudo-text, artifacts, distorted objects, changed composition",
+      "seed": 284734,
+      "outputs": [
+        "C:\\IA-LAB\\comfyui-lab\\projects\\text-symbol-remover\\output\\final\\divided-ambients-reference-4__cleaned__20260828-175357.png"
+      ],
+      "visual_approval": "pending",
+      "prompt_id": "8775c75f-8e9c-46e9-851b-1839ecdd409f",
+      "uploaded_name": "text-symbol-remover/20260828-175357/divided-ambients-reference-4.jpg",
+      "technical_validation": "output_downloaded",
+      "finished_at": "2026-08-28T17:55:43.750784-03:00"
+    },
+    {
+      "run_id": "20260828-175357",
+      "status": "success",
+      "started_at": "2026-08-28T17:55:43.756855-03:00",
+      "input": {
+        "path": "C:\\IA-LAB\\comfyui-lab\\projects\\text-symbol-remover\\input\\divide_ambients\\divided-ambients-reference-5.png",
+        "sha256": "580271527c5ee6c8cc348c9ee0acd8a2c570a43c2b00344240c9801f228df7fc"
+      },
+      "input_dimensions": {
+        "width": 735,
+        "height": 919
+      },
+      "workflow_template": "C:\\IA-LAB\\comfyui-lab\\projects\\text-symbol-remover\\workflows\\api\\qwen-image-edit-2511-text-symbol-removal.api.json",
+      "models": {
+        "unet": "qwen_image_edit_2511_int8_convrot.safetensors",
+        "clip": "qwen_2.5_vl_7b_fp8_scaled.safetensors",
+        "vae": "qwen_image_vae.safetensors",
+        "lora": "Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors"
+      },
+      "prompt": "Remove every visible text element, word, letter, number, caption, logo, brand mark, emblem, seal, watermark, icon, badge, label, QR code, barcode, signature, and graphic symbol from this image, including very small appliance displays, device screens, control-panel digits, packaging, and background signs. Reconstruct the areas behind them naturally using the surrounding background, texture, lighting, shadows, perspective, and material. Preserve all people, objects, architecture, composition, camera angle, colors, and image dimensions. Do not add any new text, logo, symbol, sign, watermark, or decorative mark. The final image must look like the original scene was photographed without any typography or branding.",
+      "negative_prompt": "text, typography, letters, words, numbers, logo, brand, trademark, watermark, signature, caption, label, badge, emblem, seal, icon, QR code, barcode, sign, poster text, screen text, packaging text, gibberish, pseudo-text, artifacts, distorted objects, changed composition",
+      "seed": 284735,
+      "outputs": [
+        "C:\\IA-LAB\\comfyui-lab\\projects\\text-symbol-remover\\output\\final\\divided-ambients-reference-5__cleaned__20260828-175357.png"
+      ],
+      "visual_approval": "pending",
+      "prompt_id": "102d8f3b-24fe-473c-b49b-b02add7cd761",
+      "uploaded_name": "text-symbol-remover/20260828-175357/divided-ambients-reference-5.png",
+      "technical_validation": "output_downloaded",
+      "finished_at": "2026-08-28T17:56:03.924146-03:00"
+    },
+    {
+      "run_id": "20260828-175357",
+      "status": "success",
+      "started_at": "2026-08-28T17:56:03.931349-03:00",
+      "input": {
+        "path": "C:\\IA-LAB\\comfyui-lab\\projects\\text-symbol-remover\\input\\divide_ambients\\divided-ambients-reference-6.jpg",
+        "sha256": "4e25051b8f316b1da29f3783f8363ab3878cecc1f6eb7e036620b5bb01804af7"
+      },
+      "input_dimensions": {
+        "width": 736,
+        "height": 920
+      },
+      "workflow_template": "C:\\IA-LAB\\comfyui-lab\\projects\\text-symbol-remover\\workflows\\api\\qwen-image-edit-2511-text-symbol-removal.api.json",
+      "models": {
+        "unet": "qwen_image_edit_2511_int8_convrot.safetensors",
+        "clip": "qwen_2.5_vl_7b_fp8_scaled.safetensors",
+        "vae": "qwen_image_vae.safetensors",
+        "lora": "Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors"
+      },
+      "prompt": "Remove every visible text element, word, letter, number, caption, logo, brand mark, emblem, seal, watermark, icon, badge, label, QR code, barcode, signature, and graphic symbol from this image, including very small appliance displays, device screens, control-panel digits, packaging, and background signs. Reconstruct the areas behind them naturally using the surrounding background, texture, lighting, shadows, perspective, and material. Preserve all people, objects, architecture, composition, camera angle, colors, and image dimensions. Do not add any new text, logo, symbol, sign, watermark, or decorative mark. The final image must look like the original scene was photographed without any typography or branding.",
+      "negative_prompt": "text, typography, letters, words, numbers, logo, brand, trademark, watermark, signature, caption, label, badge, emblem, seal, icon, QR code, barcode, sign, poster text, screen text, packaging text, gibberish, pseudo-text, artifacts, distorted objects, changed composition",
+      "seed": 284736,
+      "outputs": [
+        "C:\\IA-LAB\\comfyui-lab\\projects\\text-symbol-remover\\output\\final\\divided-ambients-reference-6__cleaned__20260828-175357.png"
+      ],
+      "visual_approval": "pending",
+      "prompt_id": "76697616-0b93-4074-a5c0-0f6c0a0b27bb",
+      "uploaded_name": "text-symbol-remover/20260828-175357/divided-ambients-reference-6.jpg",
+      "technical_validation": "output_downloaded",
+      "finished_at": "2026-08-28T17:56:26.108314-03:00"
+    },
+    {
+      "run_id": "20260828-175357",
+      "status": "success",
+      "started_at": "2026-08-28T17:56:26.114569-03:00",
+      "input": {
+        "path": "C:\\IA-LAB\\comfyui-lab\\projects\\text-symbol-remover\\input\\divide_ambients\\divided-ambients-reference-7.jpg",
+        "sha256": "ed6b5f54c7151d1b4e780d636b7b08dbf9f80d77f02bc4b43e2bcf77c83d7f9b"
+      },
+      "input_dimensions": {
+        "width": 735,
+        "height": 913
+      },
+      "workflow_template": "C:\\IA-LAB\\comfyui-lab\\projects\\text-symbol-remover\\workflows\\api\\qwen-image-edit-2511-text-symbol-removal.api.json",
+      "models": {
+        "unet": "qwen_image_edit_2511_int8_convrot.safetensors",
+        "clip": "qwen_2.5_vl_7b_fp8_scaled.safetensors",
+        "vae": "qwen_image_vae.safetensors",
+        "lora": "Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors"
+      },
+      "prompt": "Remove every visible text element, word, letter, number, caption, logo, brand mark, emblem, seal, watermark, icon, badge, label, QR code, barcode, signature, and graphic symbol from this image, including very small appliance displays, device screens, control-panel digits, packaging, and background signs. Reconstruct the areas behind them naturally using the surrounding background, texture, lighting, shadows, perspective, and material. Preserve all people, objects, architecture, composition, camera angle, colors, and image dimensions. Do not add any new text, logo, symbol, sign, watermark, or decorative mark. The final image must look like the original scene was photographed without any typography or branding.",
+      "negative_prompt": "text, typography, letters, words, numbers, logo, brand, trademark, watermark, signature, caption, label, badge, emblem, seal, icon, QR code, barcode, sign, poster text, screen text, packaging text, gibberish, pseudo-text, artifacts, distorted objects, changed composition",
+      "seed": 284737,
+      "outputs": [
+        "C:\\IA-LAB\\comfyui-lab\\projects\\text-symbol-remover\\output\\final\\divided-ambients-reference-7__cleaned__20260828-175357.png"
+      ],
+      "visual_approval": "pending",
+      "prompt_id": "d2de4526-51aa-45e0-8b5d-e1796e5778ed",
+      "uploaded_name": "text-symbol-remover/20260828-175357/divided-ambients-reference-7.jpg",
+      "technical_validation": "output_downloaded",
+      "finished_at": "2026-08-28T17:56:44.289418-03:00"
+    }
+  ]
+}
